@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Dashboard HEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0" rel="stylesheet">
+<style>
+  :root{
+    --biru:#0b3d91; --biru-gelap:#072a66; --biru-muda:#e8effb;
+    --kuning:#f5b400; --teks:#1c2433; --kelabu:#6b7489; --garis:#e3e8f1;
+    --latar:#f3f6fb; --putih:#fff; --hijau:#16a34a;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--latar);color:var(--teks);min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  .ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:22px;line-height:1;display:inline-block;-webkit-font-smoothing:antialiased;
+      width:1em;overflow:hidden;white-space:nowrap;flex-shrink:0}
+
+  /* ===== HEADER ===== */
+  header{background:var(--putih);border-bottom:1px solid var(--garis);position:sticky;top:0;z-index:20}
+  .hdr{display:flex;align-items:stretch;justify-content:space-between;min-height:84px}
+  .brand{display:flex;align-items:center;gap:16px;padding:12px 24px}
+  .logo{width:64px;height:64px;display:grid;place-items:center;flex-shrink:0}
+  .logo img{width:100%;height:100%;object-fit:contain}
+  .brand h1{font-size:18px;font-weight:800;letter-spacing:.3px;color:var(--biru-gelap)}
+  .brand p{font-size:13.5px;color:var(--biru);font-weight:500;margin-top:2px}
+  .hdr-kanan{background:var(--biru);color:#fff;display:flex;align-items:center;gap:28px;padding:0 28px 0 56px;
+    clip-path:polygon(28px 0,100% 0,100% 100%,0 100%);position:relative}
+  .hdr-kanan::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:10px;background:var(--kuning);transform:skewX(-18deg)}
+  .info{display:flex;align-items:center;gap:10px}
+  .info small{display:block;font-size:11px;opacity:.8;letter-spacing:.5px;text-transform:uppercase}
+  .info b{font-size:14.5px}
+
+  /* ===== HERO ===== */
+  main{max-width:1280px;margin:0 auto;padding:28px 24px 48px}
+  .hero{background:linear-gradient(120deg,var(--biru-gelap),var(--biru) 60%,#1a5bd1);color:#fff;border-radius:22px;padding:30px 32px;
+    display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.07)}
+  .hero h2{font-size:28px;font-weight:800;line-height:1.2}
+  .hero p{opacity:.85;margin-top:6px;font-size:15px;max-width:560px}
+  .stat{display:flex;gap:12px;position:relative;z-index:1}
+  .stat div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 18px;min-width:120px}
+  .stat b{font-size:26px;display:block}
+  .stat span{font-size:12px;opacity:.85}
+
+  /* ===== TOOLBAR ===== */
+  .toolbar{display:flex;gap:12px;margin:24px 0 18px;flex-wrap:wrap;align-items:center}
+  .cari{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--garis);border-radius:12px;padding:0 14px}
+  .cari input{border:0;outline:0;font:inherit;font-size:15px;padding:13px 0;width:100%;background:transparent}
+  .cari:focus-within{border-color:var(--biru);box-shadow:0 0 0 3px rgba(11,61,145,.12)}
+  .chip{border:1px solid var(--garis);background:#fff;border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;font-weight:600;color:var(--kelabu);cursor:pointer}
+  .chip.aktif{background:var(--biru);border-color:var(--biru);color:#fff}
+
+  /* ===== GRID KAD ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+  .kad{background:#fff;border:1px solid var(--garis);border-radius:var(--radius);display:flex;flex-direction:column;transition:.2s;overflow:hidden}
+  .kad:hover{box-shadow:0 10px 30px rgba(11,61,145,.10);transform:translateY(-2px)}
+  .kad-atas{padding:20px 20px 16px;display:flex;gap:14px;align-items:flex-start}
+  .ikon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;flex-shrink:0}
+  .ikon .ms{font-size:26px}
+  .no{font-size:11.5px;font-weight:700;color:var(--kelabu);letter-spacing:.6px}
+  .kad h3{font-size:16.5px;font-weight:700;line-height:1.35;margin-top:2px}
+  .status{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;margin-top:8px;padding:3px 10px;border-radius:999px}
+  .status.ok{background:#e7f7ee;color:var(--hijau)}
+  .status.belum{background:#fdf1e1;color:#b45309}
+  .status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+
+  .kad-aksi{display:flex;gap:8px;padding:0 20px 18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.15s}
+  .btn .ms{font-size:19px}
+  .btn-utama{background:var(--biru);color:#fff;flex:1}
+  .btn-utama:hover{background:var(--biru-gelap)}
+  .btn-dua{background:var(--biru-muda);color:var(--biru)}
+  .btn-dua:hover{background:#d6e3f8}
+  .btn[aria-disabled="true"]{background:#eef1f6;color:#9aa3b5;pointer-events:none}
+
+  .sub{border-top:1px dashed var(--garis);background:#fafbfe}
+  .sub summary{list-style:none;cursor:pointer;padding:12px 20px;font-size:13.5px;font-weight:600;color:var(--kelabu);display:flex;align-items:center;justify-content:space-between}
+  .sub summary::-webkit-details-marker{display:none}
+  .sub summary .ms{transition:.2s;font-size:20px}
+  .sub[open] summary .ms{transform:rotate(180deg)}
+  .sub ul{list-style:none;padding:0 12px 12px}
+  .sub li a,.sub li span.x{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px;border-radius:9px;font-size:14px}
+  .sub li a:hover{background:var(--biru-muda);color:var(--biru)}
+  .sub li span.x{color:#9aa3b5}
+  .sub li .ms{font-size:18px}
+  .tiada-sub{padding:12px 20px;font-size:13px;color:#9aa3b5;border-top:1px dashed var(--garis);background:#fafbfe}
+
+  .kosong{text-align:center;padding:60px 20px;color:var(--kelabu);display:none}
+
+  /* ===== MODAL PRATONTON ===== */
+  .modal{position:fixed;inset:0;background:rgba(7,20,45,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .modal.buka{display:flex}
+  .modal-kotak{background:#fff;border-radius:18px;width:min(1200px,100%);height:min(88vh,900px);display:flex;flex-direction:column;overflow:hidden}
+  .modal-atas{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--garis)}
+  .modal-atas h4{font-size:16px}
+  .modal-nota{background:#fff8e6;color:#8a5a00;font-size:13px;padding:9px 18px;border-bottom:1px solid #f6e3b0}
+  .modal iframe{flex:1;border:0;width:100%}
+  .tutup{background:none;border:0;cursor:pointer;color:var(--kelabu);padding:6px;border-radius:8px}
+  .tutup:hover{background:var(--latar)}
+
+  footer{text-align:center;color:var(--kelabu);font-size:13px;padding:10px 0 30px}
+
+  @media (max-width:760px){
+    .hdr{flex-direction:column}
+    .hdr-kanan{clip-path:none;padding:12px 20px;justify-content:space-between}
+    .hdr-kanan::before{display:none}
+    .hero h2{font-size:22px}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div class="brand">
+      <div class="logo"><img src="logo.jpg" alt="Logo SMK Seri Garing"></div>
+      <div>
+        <h1 id="namaSekolah">SEKOLAH MENENGAH KEBANGSAAN SERI GARING</h1>
+        <p>Unit Hal Ehwal Murid (HEM) · Portal Dashboard Jawatankuasa</p>
+      </div>
+    </div>
+    <div class="hdr-kanan">
+      <div class="info"><span class="ms">event</span><div><small>Tarikh</small><b id="tarikh">-</b></div></div>
+      <div class="info"><span class="ms">schedule</span><div><small>Masa</small><b id="masa">-</b></div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h2>Pusat Dashboard Hal Ehwal Murid</h2>
+      <p>Akses pantas ke semua dashboard Jawatankuasa dan Sub Jawatankuasa di bawah pentadbiran Penolong Kanan HEM.</p>
+    </div>
+    <div class="stat">
+      <div><b id="statJK">0</b><span>Jawatankuasa</span></div>
+      <div><b id="statSub">0</b><span>Sub JK</span></div>
+      <div><b id="statPaut">0</b><span>Dashboard aktif</span></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <label class="cari"><span class="ms" style="color:var(--kelabu)">search</span>
+      <input id="cari" type="search" placeholder="Cari jawatankuasa atau sub JK..." autocomplete="off">
+    </label>
+    <button class="chip aktif" data-tapis="semua">Semua</button>
+    <button class="chip" data-tapis="ok">Dashboard aktif</button>
+    <button class="chip" data-tapis="belum">Belum dipautkan</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="kosong" id="kosong"><span class="ms" style="font-size:44px">search_off</span><p>Tiada padanan ditemui.</p></div>
+</main>
+
+<footer>© <span id="tahun"></span> Unit HEM SMK Seri Garing · <i>Tekun · Jujur · Jaya</i> · Dikemas kini oleh Penolong Kanan HEM</footer>
+
+<!-- Modal pratonton -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-kotak">
+    <div class="modal-atas">
+      <h4 id="modalTajuk">Dashboard</h4>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a class="btn btn-dua" id="modalBuka" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Buka di tab baru</a>
+        <button class="tutup" id="modalTutup" aria-label="Tutup"><span class="ms">close</span></button>
+      </div>
+    </div>
+    <div class="modal-nota">Jika paparan menunjukkan <b>"Can't access report"</b>, pelayar menyekat kuki pihak ketiga. Klik <b>Buka di tab baru</b> untuk melihat dashboard.</div>
+    <iframe id="modalFrame" title="Pratonton dashboard" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   KONFIGURASI — EDIT DI SINI SAHAJA
+   - url     : pautan dashboard (Looker Studio / Google Sheets / dll).
+               Biarkan "" jika belum ada.
+   - subJK   : senarai Sub JK. Tambah { nama:"...", url:"..." }.
+   - ikon    : nama ikon dari https://fonts.google.com/icons
+   ===================================================================== */
+const NAMA_SEKOLAH = "SEKOLAH MENENGAH KEBANGSAAN SERI GARING";
+
+const SENARAI_JK = [
+  { nama:"JK Induk Pengurusan HEM Sekolah", ikon:"account_tree", warna:"#0b3d91", url:"", subJK:[] },
+  { nama:"JK Pengurusan Kelas", ikon:"meeting_room", warna:"#2563eb", url:"", subJK:[] },
+  { nama:"JK Pembangunan Modal Insan", ikon:"diversity_3", warna:"#7c3aed", url:"", subJK:[] },
+  { nama:"JK Pendaftaran, Pertukaran dan Berhenti Sekolah", ikon:"how_to_reg", warna:"#0891b2", url:"", subJK:[] },
+  { nama:"JK Kebajikan", ikon:"volunteer_activism", warna:"#db2777", url:"", subJK:[
+      // Contoh Sub JK:
+      // { nama:"Sub JK Bantuan Awal Persekolahan", url:"https://lookerstudio.google.com/..." },
+  ]},
+  { nama:"JK Kantin Sekolah", ikon:"restaurant", warna:"#ea580c", url:"", subJK:[] },
+  { nama:"JK Skim Pinjaman Buku Teks (SPBT)", ikon:"menu_book", warna:"#0d9488", url:"", subJK:[] },
+  { nama:"JK Lembaga Disiplin", ikon:"gavel", warna:"#475569", url:"", subJK:[] },
+  { nama:"JK Disiplin Sekolah", ikon:"shield_person", warna:"#dc2626", url:"", subJK:[] },
+  { nama:"JK 3K (Keceriaan, Kesihatan dan Keselamatan)", ikon:"health_and_safety", warna:"#16a34a", url:"", subJK:[
+      // { nama:"Sub JK Keceriaan", url:"" },
+      // { nama:"Sub JK Kesihatan", url:"" },
+      // { nama:"Sub JK Keselamatan", url:"" },
+  ]},
+  { nama:"JK Infrastruktur Sekolah", ikon:"apartment", warna:"#a16207", url:"", subJK:[] },
+  { nama:"JK Bimbingan dan Kaunseling", ikon:"psychology", warna:"#9333ea", url:"", subJK:[] },
+  { nama:"JK Penyelaras Tingkatan dan Pengurusan Data Murid", ikon:"database", warna:"#1d4ed8", url:"", subJK:[] },
+];
+/* ===================================================================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tapis = "semua";
+
+function lukis(){
+  const q = $("#cari").value.trim().toLowerCase();
+  let html = "", papar = 0;
+  SENARAI_JK.forEach((jk, i) => {
+    const subs = jk.subJK || [];
+    const padanNama = jk.nama.toLowerCase().includes(q) || subs.some(s => s.nama.toLowerCase().includes(q));
+    const ada = !!jk.url;
+    if (!padanNama) return;
+    if (tapis === "ok" && !ada) return;
+    if (tapis === "belum" && ada) return;
+    papar++;
+
+    const subHtml = subs.length ? `
+      <details class="sub" ${q && subs.some(s=>s.nama.toLowerCase().includes(q)) ? "open" : ""}>
+        <summary>Sub Jawatankuasa (${subs.length}) <span class="ms">expand_more</span></summary>
+        <ul>${subs.map(s => s.url
+          ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.nama)}<span class="ms">open_in_new</span></a></li>`
+          : `<li><span class="x">${esc(s.nama)}<span class="ms">link_off</span></span></li>`).join("")}</ul>
+      </details>` : `<div class="tiada-sub">Tiada Sub JK didaftarkan</div>`;
+
+    html += `
+      <article class="kad">
+        <div class="kad-atas">
+          <div class="ikon" style="background:${jk.warna}18;color:${jk.warna}"><span class="ms">${esc(jk.ikon)}</span></div>
+          <div>
+            <div class="no">JK ${String(i+1).padStart(2,"0")}</div>
+            <h3>${esc(jk.nama)}</h3>
+            <span class="status ${ada ? "ok" : "belum"}">${ada ? "Dashboard aktif" : "Belum dipautkan"}</span>
+          </div>
+        </div>
+        <div class="kad-aksi">
+          <a class="btn btn-utama" ${ada ? `href="${esc(jk.url)}" target="_blank" rel="noopener"` : `aria-disabled="true"`}>
+            <span class="ms">monitoring</span>Buka Dashboard</a>
+          <button class="btn btn-dua" ${ada ? `data-pratonton="${i}"` : `aria-disabled="true"`} title="Pratonton">
+            <span class="ms">visibility</span></button>
+        </div>
+        ${subHtml}
+      </article>`;
+  });
+  $("#grid").innerHTML = html;
+  $("#kosong").style.display = papar ? "none" : "block";
+}
+
+function statistik(){
+  const subs = SENARAI_JK.flatMap(j => j.subJK || []);
+  $("#statJK").textContent = SENARAI_JK.length;
+  $("#statSub").textContent = subs.length;
+  $("#statPaut").textContent = SENARAI_JK.filter(j=>j.url).length + subs.filter(s=>s.url).length;
+}
+
+// Tukar pautan Looker Studio biasa kepada format /embed/ untuk iframe
+function pautanEmbed(url){
+  return url.replace(/(lookerstudio|datastudio)\.google\.com\/(u\/\d+\/)?reporting\//, "$1.google.com/embed/reporting/");
+}
+
+function bukaModal(i){
+  const jk = SENARAI_JK[i];
+  $("#modalTajuk").textContent = jk.nama;
+  $("#modalBuka").href = jk.url;
+  $("#modalFrame").src = pautanEmbed(jk.url);
+  $("#modal").classList.add("buka");
+}
+function tutupModal(){ $("#modal").classList.remove("buka"); $("#modalFrame").src = "about:blank"; }
+
+function jam(){
+  const d = new Date();
+  $("#tarikh").textContent = d.toLocaleDateString("ms-MY",{day:"numeric",month:"short",year:"numeric"});
+  $("#masa").textContent = d.toLocaleTimeString("ms-MY",{hour:"2-digit",minute:"2-digit"});
+}
+
+document.addEventListener("click", e => {
+  const p = e.target.closest("[data-pratonton]");
+  if (p) bukaModal(+p.dataset.pratonton);
+  const c = e.target.closest(".chip");
+  if (c){ document.querySelectorAll(".chip").forEach(x=>x.classList.remove("aktif")); c.classList.add("aktif"); tapis = c.dataset.tapis; lukis(); }
+});
+$("#modalTutup").onclick = tutupModal;
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") tutupModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") tutupModal(); });
+$("#cari").addEventListener("input", lukis);
+
+$("#namaSekolah").textContent = NAMA_SEKOLAH;
+document.title = "Portal Dashboard HEM · " + NAMA_SEKOLAH;
+$("#tahun").textContent = new Date().getFullYear();
+statistik(); lukis(); jam(); setInterval(jam, 30000);
+</script>
+</body>
+</html>
